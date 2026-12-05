@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7b302b">
+  <meta name="description" content="台灣宮廟求籤體驗，收錄完整六十甲子籤原文、逐句白話、籤意與六種情境解讀。">
+  <title>有事問籤｜六十甲子籤</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./css/style.css?v=full60-2">
+  <link rel="stylesheet" href="./css/ritual.css?v=full60-2">
+  <link rel="stylesheet" href="./sample/css/sample.css?v=full60-2">
+  <link rel="stylesheet" href="./sample/css/temple-finish.css?v=full60-2">
+  <script type="module" src="./sample/js/app.js?v=full60-2"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">前往求籤</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="有事問籤，回到求籤"><span class="brand-mark" aria-hidden="true">籤</span><span class="brand-wordmark"><span class="brand-name">有事問籤</span><span class="brand-subtitle">六十甲子籤</span></span></a>
+    <nav class="header-actions" aria-label="輔助操作">
+      <button class="sound-button music-button" id="musicButton" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l11-3v11M9 9l11-3"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="14.5" rx="3" ry="2.5"/><path class="sound-slash" d="m3 3 18 18"/></svg><span id="musicLabel">音樂開</span></button>
+      <button class="sound-button" id="soundButton" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path class="sound-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-slash" d="m15 9 6 6m0-6-6 6"/></svg><span id="soundLabel">音效開</span></button>
+      <button class="text-button" id="resetButton" hidden>重新求籤</button>
+      <button class="text-button" id="aboutButton">說明</button>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="ritual-layout" id="ritualView" aria-label="求籤">
+      <div class="ritual-copy">
+        <svg class="ritual-ornament" viewBox="0 0 300 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M24 28H105m90 0h81M55 28q-12-13-22-2t-17-3q-1-9 7-6m222 11q12-13 22-2t17-3q1-9-7-6M91 28q-12-17-24-11t-8 11m150 0q12-17 24-11t8 11"/><path d="M150 9c7-8 18-1 17 7 10-1 16 12 7 17-1 10-14 14-24 6-10 8-23 4-24-6-9-5-3-18 7-17-1-8 10-15 17-7Z"/><path d="m150 15 10 11-10 11-10-11Z"/><circle cx="150" cy="26" r="3"/></g></svg>
+        <p class="eyebrow" id="phaseLabel">六十甲子籤</p>
+        <h1 id="ritualTitle">求一支籤</h1>
+        <p class="stage-description" id="stageDescription">請默念所求事項。</p>
+        <div class="lot-badge" id="lotBadge" hidden></div>
+        <div class="confirm-progress" id="confirmProgress" hidden>
+          <div class="progress-label"><span>連續聖筊</span><span id="progressCount">0 / 3</span></div>
+          <div class="stamp-list" id="stampList" role="progressbar" aria-label="連續聖筊次數" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"></div>
+        </div>
+        <button class="primary-button" id="primaryButton" disabled><span id="primaryLabel">載入中</span><span class="action-symbol" aria-hidden="true">籤</span></button>
+        <div class="load-state" id="loadState" role="alert" hidden><p>籤詩未能載入。</p><button class="text-button" id="retryButton">再試一次</button></div>
+        <p class="quiet-note" id="quietNote">連續三聖筊後領籤。</p>
+        <svg class="ritual-divider" viewBox="0 0 300 26" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M14 13H116m68 0h102M128 13c-12-13-26 0-17 7s18-1 12-6m49-1c12-13 26 0 17 7s-18-1-12-6"/><path d="M150 21c-16-5-15-15-15-15 9 0 15 6 15 15Zm0 0c16-5 15-15 15-15-9 0-15 6-15 15Zm0 0c-8-8-6-14 0-19 6 5 8 11 0 19Z"/></g></svg>
+      </div>
+      <figure class="scene-wrap">
+        <div class="temple-scene" id="templeScene" data-stage="contemplate">
+          <svg class="scene-frame" viewBox="0 0 900 850" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><g id="scene-corner" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 56V0H56M8 44V8H44M16 34V16H34V34H25V25"/><path d="M0 65v20M65 0h20" stroke-width=".8"/></g></defs><use href="#scene-corner" x="13" y="13"/><use href="#scene-corner" transform="translate(887 13) rotate(90)"/><use href="#scene-corner" transform="translate(887 837) rotate(180)"/><use href="#scene-corner" transform="translate(13 837) rotate(270)"/><path d="M111 20H789M111 830H789M20 111V739M880 111V739" fill="none" stroke="currentColor" stroke-width=".65" opacity=".55"/></svg>
+          <img class="temple-art" src="./sample/assets/temple.svg" alt="台灣廟宇插畫：燕尾屋脊、剪黏、紅柱、燈籠與供桌" draggable="false">
+          <button type="button" class="scene-action" id="sceneAction" aria-label="場景：搖籤" aria-describedby="stageDescription" disabled></button>
+          <div class="vessel-wrap" id="vesselWrap"></div>
+          <div class="jiaobei-wrap" id="jiaobeiWrap" hidden></div>
+          <div class="scene-lot" id="sceneLot" hidden aria-hidden="true"></div>
+          <div class="scene-result" id="sceneResult" hidden aria-hidden="true"></div>
+        </div>
+        <figcaption class="sr-only">點擊場景、籤筒或筊杯，執行目前的求籤操作。</figcaption>
+      </figure>
+    </section>
+    <section class="reading-view" id="readingView" aria-label="籤詩與解說" hidden></section>
+    <section class="sample-review" aria-label="籤詩查閱">
+      <form class="catalog-picker" id="catalogForm">
+        <label for="lotSelect">籤詩查閱</label>
+        <select id="lotSelect" disabled><option value="">載入中</option></select>
+        <button class="catalog-button" id="viewLotButton" type="submit" disabled>查看</button>
+      </form>
+    </section>
+    <p class="sr-only" id="announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+  </main>
+  <footer class="site-footer"><span>有事問籤｜六十甲子籤</span></footer>
+  <dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle">
+    <div class="dialog-heading"><span>求籤說明</span><button class="text-button" id="closeAbout">關閉</button></div>
+    <h2 id="aboutTitle">三聖筊確認</h2>
+    <p>默念所求事項後搖籤。連續三次聖筊，即可領取籤詩。笑筊保留原籤重擲，連續次數歸零；陰筊重新抽籤。</p>
+    <p>收錄完整六十甲子籤。每首提供原文、逐句白話、整體籤意，以及工作、感情、學業、求財、家庭、人際六類情境解讀。</p>
+  </dialog>
+  <script id="audioSources" type="application/json">{"shake":"./sample/assets/shake.wav","dropA":"./sample/assets/drop-a.wav","dropB":"./sample/assets/drop-b.wav"}</script>
+  <script id="musicSource" type="application/json">{"src":"./music.mp3"}</script>
+  <audio id="backgroundMusic" hidden preload="metadata"></audio>
+  <noscript><p class="noscript-message">請開啟 JavaScript。</p></noscript>
+</body>
+</html>

@@ -1,0 +1,45 @@
+/* 沉浸式動作由 Web Animations API 控制，與聲音共用相同時長。 */
+.sound-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:70px;min-height:44px;background:transparent;color:var(--red);padding:7px 0;font-size:14px;white-space:nowrap}
+.sound-button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sound-button[aria-pressed=false]{color:var(--muted)}
+.sound-button .sound-slash,.sound-button[aria-pressed=false] .sound-waves{display:none}
+.sound-button[aria-pressed=false] .sound-slash{display:block}
+.sound-button:hover{color:var(--red-dark)}
+.selected-stick{transition:none;transform-origin:130px 165px}
+.selected-stick.is-drawn{visibility:hidden}
+.vessel-svg{overflow:visible}
+.temple-scene[data-stage=shaking] .vessel-wrap{z-index:6}
+.temple-scene[data-stage=shaking] .temple-art{filter:brightness(1.025)}
+.jiaobei-pair{filter:none;perspective:800px;align-items:flex-start}
+.jiaobei-piece,.jiaobei-piece:last-child{transform:none;transition:none;isolation:isolate}
+.jiaobei-piece:last-child{margin-top:5%}
+.block-flight{display:block;transform:rotate(-15deg);transform-style:preserve-3d;position:relative;z-index:1;will-change:transform}
+.jiaobei-piece:last-child .block-flight{transform:rotate(15deg)}
+.block-spinner{display:block;position:relative;aspect-ratio:220/150;transform-style:preserve-3d}
+.block-face{display:block;position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.block-back{transform:rotateY(180deg)}
+.piece-shadow{position:absolute;bottom:24%;left:13%;width:74%;height:9%;background:#3a241d;opacity:.2;filter:blur(4px);border-radius:50%;pointer-events:none}
+.jiaobei-piece .face-label{min-height:21px;margin-top:0}
+.jiaobei-button:hover:not(:disabled) .jiaobei-piece:first-child,.jiaobei-button:hover:not(:disabled) .jiaobei-piece:last-child{transform:none}
+.jiaobei-button:hover:not(:disabled) .block-flight{filter:brightness(1.06)}
+.fortune-paper{transform-origin:50% 0}
+.temple-scene[data-stage=confirmed] .scene-result{border-style:double;border-width:3px;background:#f4e6c3a6;box-shadow:0 0 25px #bf8c4233}
+@media(max-width:700px){
+  .site-header{gap:10px;flex-wrap:wrap}
+  .header-actions{gap:13px;margin-left:auto}
+  .sound-button{min-width:52px;gap:5px}
+  .brand-name{font-size:21px}
+  .brand-note{font-size:12px}
+  .sound-button svg{width:19px;height:19px}
+  .fortune-paper{transform-origin:50% 0}
+}
+@media(max-width:400px){
+  .site-header{padding:14px 16px}
+  .brand{gap:9px}
+  .brand-seal{height:35px;width:35px;font-size:24px}
+  .brand-name{font-size:20px}
+  .header-actions{gap:10px}
+  .sound-button{min-width:50px}
+  .text-button{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.vessel-wrap{transition:none}.block-flight{will-change:auto}}

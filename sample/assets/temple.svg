@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 850" fill="none" role="img" aria-labelledby="sceneTitle sceneDesc">
+<title id="sceneTitle">台灣廟埕</title>
+<desc id="sceneDesc">燕尾屋脊、雙龍剪黏、灰綠筒瓦、朱紅柱、木雕門窗、燈籠與香案。</desc>
+  <defs>
+    <pattern id="tile" width="44" height="24" patternUnits="userSpaceOnUse"><path d="M0 0H44V24H0Z" fill="#3c504b"/><path d="M0 23Q5.5 12 11 23Q16.5 12 22 23Q27.5 12 33 23Q38.5 12 44 23M-5.5 11Q0 0 5.5 11Q11 0 16.5 11Q22 0 27.5 11Q33 0 38.5 11Q44 0 49.5 11" stroke="#809084" stroke-width="1.1"/><path d="M5.5 11V17M16.5 11V17M27.5 11V17M38.5 11V17M0 0V5M11 0V5M22 0V5M33 0V5M44 0V5" stroke="#263c36" stroke-width="1.5"/><path d="M1 23H10M23 23H32M7 11H15M29 11H37" stroke="#b3b29a" stroke-width=".8" opacity=".5"/></pattern>
+    <pattern id="brick" width="100" height="48" patternUnits="userSpaceOnUse"><rect width="100" height="48" fill="#ae785f"/><path d="M2 2H48V22H2Z" fill="#b98265"/><path d="M52 2H98V22H52Z" fill="#a96d55"/><path d="M27 26H73V46H27Z" fill="#bd886e"/><path d="M0 0H100V48H0ZM50 0V24M0 24H100M25 24V48M75 24V48" stroke="#dbbe9f" stroke-width="1.4"/><path d="m7 8 18-1m31 10 25 1m-46 17 26-2M2 39l16-1m65-7 9 1" stroke="#724d3b" stroke-width=".6" opacity=".38"/></pattern>
+    <pattern id="lattice" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 24 24 0 48 24 24 48ZM12 24 24 12 36 24 24 36Z" stroke="#a46c43" stroke-width="3"/></pattern>
+    <linearGradient id="hall" x1="450" y1="245" x2="450" y2="630" gradientUnits="userSpaceOnUse"><stop stop-color="#341f1c"/><stop offset="1" stop-color="#684235"/></linearGradient>
+    <linearGradient id="pillars" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#792922"/><stop offset=".45" stop-color="#b94d39"/><stop offset="1" stop-color="#8b3029"/></linearGradient>
+    <linearGradient id="stone" x1="450" y1="638" x2="450" y2="850" gradientUnits="userSpaceOnUse"><stop stop-color="#d2c7b3"/><stop offset="1" stop-color="#c2bba8"/></linearGradient>
+    <linearGradient id="lantern" x1="0" x2="1"><stop stop-color="#9d342a"/><stop offset=".5" stop-color="#cf6b45"/><stop offset="1" stop-color="#a03a2b"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+    <g id="cloud"><path d="M-35 0C-21-19-7-15-5-3C1-30 32-29 31-5C43-15 58-4 52 9H-40" stroke="#c8af7b" stroke-width="3" stroke-linecap="round"/></g>
+    <g id="lotus"><path d="M0 23C-25 6-16-18 0-30C16-18 25 6 0 23Z" fill="#bb7955"/><path d="M0 23C-36 21-38-5-31-16C-12-12 0 0 0 23ZM0 23C36 21 38-5 31-16C12-12 0 0 0 23Z" fill="#ce9b6c"/><path d="M-29 27H29" stroke="#c2a17d" stroke-width="3"/></g>
+
+    <linearGradient id="agedBrass" x2="0.4" y2="1"><stop stop-color="#c2a066"/><stop offset=".5" stop-color="#80643d"/><stop offset="1" stop-color="#b18b51"/></linearGradient>
+    <linearGradient id="stonePlinth" x2="0" y2="1"><stop stop-color="#b6b3a0"/><stop offset=".3" stop-color="#d2c7ac"/><stop offset="1" stop-color="#8e988a"/></linearGradient>
+    <radialGradient id="lampGlow"><stop stop-color="#e5b96f" stop-opacity=".3"/><stop offset="1" stop-color="#e5b96f" stop-opacity="0"/></radialGradient>
+    <pattern id="timberLines" width="45" height="130" patternUnits="userSpaceOnUse"><path d="M8 0Q15 35 9 70T12 130M19 0Q17 50 22 82T24 130M35 0Q32 30 36 57T34 130M39 20v45" stroke="#231b13" stroke-opacity=".17" stroke-width=".8"/></pattern>
+    <pattern id="sandStone" width="61" height="53" patternUnits="userSpaceOnUse"><path d="m4 8 3 1m21 5 2-1m18 24 4 1M16 41l4-2m36-14 2 2M7 28h2m28-4h2" stroke="#706f60" stroke-width="1" opacity=".35"/><path d="m8 11 2 1m15 35 2-1m23-34h4M38 41h5" stroke="#f2e6d0" stroke-width="1.4" opacity=".45"/></pattern>
+    <g id="bracket"><path d="M-17 0H17V8H11V15H5V24H-5V15H-11V8H-17Z" fill="#70482f" stroke="#b18d59" stroke-width="1.1"/><path d="M-20 4q7 15 20 14Q13 19 20 4M-6 6H6" stroke="#c19c66" stroke-width="1.8"/><circle cy="12" r="2" fill="#c9a866"/></g>
+    <g id="roofDragon"><path d="M0 40Q-15 25-31 29T-56 18Q-62 5-50 1Q-41-2-43 8Q-50 17-35 16Q-18 11-7 25L5 32" fill="#5b7b69" stroke="#c1ad79" stroke-width="2"/><path d="m-48 3-8-9m14 18-9-3m19 6-5-10m17 14-1-10m11 16 4-10" stroke="#ad6b43" stroke-width="3" stroke-linecap="round"/><path d="M-2 28Q3 10 15 7l9 7-8 5 11 5-15 7-2 13" fill="#7f8d68" stroke="#d0b076" stroke-width="1.5"/><path d="m7 12 1-12 5 9m4 0 7-8-1 12M13 23q18 2 18-6M10 30q12 7 19 1" stroke="#c6a264" stroke-width="1.5" stroke-linecap="round"/><circle cx="16" cy="14" r="2" fill="#783329"/><path d="m-22 26-7 7-8-1m20-5 2 10 6 3" stroke="#b6a172" stroke-width="2"/><path d="m-44 8 6 6m8 4 7 1m5 4 5 4" stroke="#d1c08a" stroke-width="1.2"/></g>
+    <g id="carvedScroll"><path d="M-38 0Q-30-16-15-6Q0 9 14-4Q30-18 39-1M-29-3q-8 9 3 12t14-6M25-4q10 8 0 13T12 4" stroke="#bd9156" stroke-width="2" fill="none"/><path d="m-11 0 9-10 12 10-10 11Z" fill="#a77a47" stroke="#d6b77b" stroke-width=".7"/><circle r="2.7" fill="#633c28"/></g>
+
+  </defs>
+  <!-- 燕尾屋脊與剪黏雲紋；所有圖形均為本站原創。 -->
+  <ellipse cx="452" cy="790" rx="366" ry="35" fill="#5e4936" opacity=".12" filter="url(#shadow)"/>
+  <path d="M76 680V292H824V680" fill="#ac775b"/>
+  <path d="M80 300H820V679H80Z" fill="url(#brick)" opacity=".85"/>
+
+  <path d="M82 552H177V678H82ZM723 552H818V678H723Z" fill="url(#stonePlinth)"/>
+  <path d="M82 558H177M723 558H818M82 569H177M723 569H818M89 576H168V655H89ZM732 576H811V655H732Z" stroke="#758273" stroke-width="1.6"/>
+  <path d="M82 552H177V678H82ZM723 552H818V678H723Z" fill="url(#sandStone)"/>
+  <path d="M105 590h47v49h-47Zm644 0h47v49h-47Z" stroke="#e1d1ad" stroke-width="1.3"/>
+  <use href="#carvedScroll" transform="translate(129 615) scale(.45)"/><use href="#carvedScroll" transform="translate(772 615) scale(.45)"/>
+
+  <path d="M223 284H677V683H223Z" fill="url(#hall)"/>
+  <path d="M254 304H309V616H254ZM591 304H646V616H591Z" fill="#7d3c2e"/>
+  <path d="M259 309H304V604H259ZM596 309H641V604H596Z" fill="url(#lattice)"/>
+  <path d="M328 332H572V548H328Z" fill="#532b25" stroke="#8e543c" stroke-width="3"/>
+  <path d="M340 342H560V527H340Z" stroke="#a16c45" stroke-width="1"/>
+  <use href="#lotus" transform="translate(450 435) scale(1.3)"/>
+  <path d="M399 474H501M410 484H490M423 495H477" stroke="#ab7d51" stroke-width="3"/>
+  <path d="M373 369V467M527 369V467" stroke="#80583b" stroke-width="2"/>
+  <path d="M364 372H382M518 372H536" stroke="#bb9663" stroke-width="4"/>
+  <path d="M100 233Q169 221 208 195Q277 147 339 140Q374 124 394 106Q404 93 406 82Q424 105 450 110Q476 105 494 82Q496 93 506 106Q526 124 561 140Q623 147 692 195Q731 221 800 233L779 259H121Z" fill="#354b47"/>
+  <path d="M100 233Q169 221 208 195Q277 147 339 140Q374 124 394 106Q404 93 406 82Q424 105 450 110Q476 105 494 82Q496 93 506 106Q526 124 561 140Q623 147 692 195Q731 221 800 233L779 259H121Z" fill="url(#tile)"/>
+  <path d="M88 226Q157 222 204 191Q280 139 336 135Q382 118 401 88M812 226Q743 222 696 191Q620 139 564 135Q518 118 499 88" stroke="#ba7751" stroke-width="9" stroke-linecap="round"/>
+  <path d="M87 227Q73 216 75 200Q60 220 70 238Q75 250 100 255H800Q825 250 830 238Q840 220 825 200Q827 216 813 227" fill="#ae6e4c"/>
+  <path d="M111 251H789V272H111Z" fill="#854031"/>
+  <path d="M117 254H783M117 265H783" stroke="#c19860" stroke-width="3"/>
+  <path d="M200 272H700V291H200Z" fill="#b28252"/>
+  <path d="M212 276H688M212 285H688" stroke="#694f3b" stroke-width="2"/>
+  <use href="#cloud" transform="translate(265 229) scale(.8)"/><use href="#cloud" transform="translate(597 229) scale(.8)"/>
+  <path d="M372 138Q354 117 336 118Q318 119 322 104Q326 93 340 101Q335 84 345 77Q354 75 357 88Q375 94 386 113M528 138Q546 117 564 118Q582 119 578 104Q574 93 560 101Q565 84 555 77Q546 75 543 88Q525 94 514 113" stroke="#c3a56b" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="450" cy="110" r="15" fill="#a44a33" stroke="#c3a56b" stroke-width="4"/>
+  <path d="M450 92V78M439 96 431 85M461 96 469 85" stroke="#c3a56b" stroke-width="3"/>
+  <rect x="331" y="294" width="238" height="62" rx="4" fill="#292f29" stroke="#d1ae6a" stroke-width="4"/>
+  <rect x="341" y="303" width="218" height="44" rx="1" stroke="#8a7651"/>
+  <text x="450" y="335" fill="#e2c48a" font-size="27" letter-spacing="11" font-family="serif" text-anchor="middle">心誠則靈</text>
+
+  <path d="M238 302V631H255V302ZM645 302V631H662V302Z" fill="#50382a"/>
+  <path d="M258 305H306V615H258ZM594 305H642V615H594Z" stroke="#b48753" stroke-width="2"/>
+  <path d="M267 320H297V593H267ZM603 320H633V593H603Z" stroke="#be9661" stroke-width=".8" opacity=".65"/>
+  <path d="M254 513H309M591 513H646" stroke="#c49b62" stroke-width="6"/>
+  <path d="M255 520H308V612H255ZM592 520H645V612H592Z" fill="#80523a"/>
+  <path d="M262 528H301V602H262ZM599 528H638V602H599Z" stroke="#b78b56" stroke-width="1.2"/>
+  <use href="#carvedScroll" transform="translate(281 566) rotate(90) scale(.63)"/><use href="#carvedScroll" transform="translate(619 566) rotate(90) scale(.63)"/>
+  <path d="M328 357H572V550H328Z" fill="url(#timberLines)"/>
+  <path d="M351 370H549V518H351Z" stroke="#c29a5e" stroke-width="1.2" opacity=".65"/>
+  <path d="M344 369v157h212V369" stroke="#482d23" stroke-width="7"/>
+  <circle cx="369" cy="485" r="63" fill="url(#lampGlow)"/><circle cx="531" cy="485" r="63" fill="url(#lampGlow)"/>
+  <path d="M365 477h8v65h-8Zm162 0h8v65h-8Z" fill="#ad5640"/>
+  <path d="M369 462q-9 13 0 17q9-4 0-17m162 0q-9 13 0 17q9-4 0-17" fill="#f0ce8f"/>
+  <path d="M359 541h20m142 0h20" stroke="#b48d55" stroke-width="3"/>
+  <path d="M336 551H564V565H336Z" fill="#513728" stroke="#aa7d48"/>
+  <ellipse cx="450" cy="548" rx="24" ry="7" fill="#493c2d" stroke="#c4a46a"/>
+  <path d="M427 549q1 25 23 25t23-25M434 570l-3 11m34-11 3 11" fill="url(#agedBrass)" stroke="#735b39" stroke-width="2"/>
+  <path d="M425 551q-16-13-17-1t20 14m47-13q16-13 17-1t-20 14" stroke="#ae8b52" stroke-width="3"/>
+  <path d="M444 548v-31m6 31v-39m6 39v-29" stroke="#8d5038" stroke-width="1.4"/>
+  <path d="M444 517v-4m6-4v-4m6 14v-4" stroke="#c5864c" stroke-width="2"/>
+  <path d="M450 502q-14-18 1-37t-2-30" stroke="#e2d6bb" stroke-width="1.4" opacity=".25"/>
+  <use href="#bracket" transform="translate(137 274) scale(.85)"/><use href="#bracket" transform="translate(266 274) scale(.85)"/><use href="#bracket" transform="translate(312 274) scale(.85)"/><use href="#bracket" transform="translate(357 274) scale(.85)"/><use href="#bracket" transform="translate(402 274) scale(.85)"/><use href="#bracket" transform="translate(498 274) scale(.85)"/><use href="#bracket" transform="translate(543 274) scale(.85)"/><use href="#bracket" transform="translate(588 274) scale(.85)"/><use href="#bracket" transform="translate(634 274) scale(.85)"/><use href="#bracket" transform="translate(763 274) scale(.85)"/>
+  <use href="#roofDragon" transform="translate(347 103) scale(.92)"/><use href="#roofDragon" transform="translate(553 103) scale(-.92 .92)"/>
+  <path d="M122 247H778M129 261H771" stroke="#d4b07a" stroke-width="1.2"/>
+  <path d="M136 252v9" stroke="#523a2c" stroke-width="3"/><path d="M156 252v9" stroke="#523a2c" stroke-width="3"/><path d="M176 252v9" stroke="#523a2c" stroke-width="3"/><path d="M196 252v9" stroke="#523a2c" stroke-width="3"/><path d="M216 252v9" stroke="#523a2c" stroke-width="3"/><path d="M236 252v9" stroke="#523a2c" stroke-width="3"/><path d="M256 252v9" stroke="#523a2c" stroke-width="3"/><path d="M276 252v9" stroke="#523a2c" stroke-width="3"/><path d="M296 252v9" stroke="#523a2c" stroke-width="3"/><path d="M316 252v9" stroke="#523a2c" stroke-width="3"/><path d="M336 252v9" stroke="#523a2c" stroke-width="3"/><path d="M356 252v9" stroke="#523a2c" stroke-width="3"/><path d="M376 252v9" stroke="#523a2c" stroke-width="3"/><path d="M396 252v9" stroke="#523a2c" stroke-width="3"/><path d="M416 252v9" stroke="#523a2c" stroke-width="3"/><path d="M436 252v9" stroke="#523a2c" stroke-width="3"/><path d="M456 252v9" stroke="#523a2c" stroke-width="3"/><path d="M476 252v9" stroke="#523a2c" stroke-width="3"/><path d="M496 252v9" stroke="#523a2c" stroke-width="3"/><path d="M516 252v9" stroke="#523a2c" stroke-width="3"/><path d="M536 252v9" stroke="#523a2c" stroke-width="3"/><path d="M556 252v9" stroke="#523a2c" stroke-width="3"/><path d="M576 252v9" stroke="#523a2c" stroke-width="3"/><path d="M596 252v9" stroke="#523a2c" stroke-width="3"/><path d="M616 252v9" stroke="#523a2c" stroke-width="3"/><path d="M636 252v9" stroke="#523a2c" stroke-width="3"/><path d="M656 252v9" stroke="#523a2c" stroke-width="3"/><path d="M676 252v9" stroke="#523a2c" stroke-width="3"/><path d="M696 252v9" stroke="#523a2c" stroke-width="3"/><path d="M716 252v9" stroke="#523a2c" stroke-width="3"/><path d="M736 252v9" stroke="#523a2c" stroke-width="3"/><path d="M756 252v9" stroke="#523a2c" stroke-width="3"/>
+  <path d="M342 308H558V342H342Z" stroke="#b99a63" stroke-width=".8"/>
+
+  <!-- 紅柱與石柱腳 -->
+  <path d="M178 283H232V660H178ZM668 283H722V660H668Z" fill="url(#pillars)"/>
+  <path d="M186 294V648M676 294V648" stroke="#dc8260" stroke-width="2" opacity=".5"/>
+  <path d="M170 278H240V299H170ZM660 278H730V299H660Z" fill="#6c3027"/>
+  <path d="M165 648H245V684H165ZM655 648H735V684H655Z" fill="#c0ba9f"/>
+  <path d="M174 656H236M664 656H726" stroke="#8e947e" stroke-width="3"/>
+  <text x="205" y="380" fill="#e0b574" font-size="22" font-family="serif" style="writing-mode:vertical-rl" letter-spacing="29">風調雨順</text>
+  <text x="695" y="380" fill="#e0b574" font-size="22" font-family="serif" style="writing-mode:vertical-rl" letter-spacing="29">國泰民安</text>
+
+  <path d="M179 300H230V646H179ZM670 300H721V646H670Z" fill="url(#timberLines)" opacity=".34"/>
+  <path d="M181 313h6m-4 188 6-2m34 87-3 8m456-255 3-9m33 228-3 11m-492 54 9-1" stroke="#e3a077" stroke-width="1" opacity=".35"/>
+  <path d="M171 653H239V680H171ZM661 653H729V680H661Z" fill="url(#sandStone)"/>
+  <path d="M170 647H240M660 647H730M174 674H236M664 674H726" stroke="#717e70" stroke-width="2"/>
+  <circle cx="132" cy="359" r="84" fill="url(#lampGlow)"/><circle cx="768" cy="359" r="84" fill="url(#lampGlow)"/>
+
+  <!-- 兩側燈籠 -->
+  <g transform="translate(132 305)"><path d="M0-33V0" stroke="#6e4833" stroke-width="3"/><ellipse cy="54" rx="37" ry="56" fill="url(#lantern)"/><path d="M-13 0Q-30 55-13 109M13 0Q30 55 13 109M0 0V109" stroke="#eeaf6b" stroke-width="2" opacity=".45"/><path d="M-19 0H19M-19 108H19" stroke="#b89258" stroke-width="7"/><text y="66" fill="#f4d597" text-anchor="middle" font-size="27" font-family="serif">安</text><path d="M0 112V149M-6 135V153M6 135V153" stroke="#b14d35" stroke-width="3"/></g>
+  <g transform="translate(768 305)"><path d="M0-33V0" stroke="#6e4833" stroke-width="3"/><ellipse cy="54" rx="37" ry="56" fill="url(#lantern)"/><path d="M-13 0Q-30 55-13 109M13 0Q30 55 13 109M0 0V109" stroke="#eeaf6b" stroke-width="2" opacity=".45"/><path d="M-19 0H19M-19 108H19" stroke="#b89258" stroke-width="7"/><text y="66" fill="#f4d597" text-anchor="middle" font-size="27" font-family="serif">心</text><path d="M0 112V149M-6 135V153M6 135V153" stroke="#b14d35" stroke-width="3"/></g>
+  <path d="M102 677H798L850 801H50Z" fill="url(#stone)"/>
+  <path d="M75 748H825M61 782H839M220 682 180 800M450 682V800M680 682 720 800" stroke="#879184" stroke-width="2" opacity=".65"/>
+
+  <path d="M102 678H798L850 801H50Z" fill="url(#sandStone)" opacity=".65"/>
+  <path d="M102 679H798M99 688H801" stroke="#f0dec0" stroke-width="2" opacity=".7"/>
+  <path d="M130 716l75-2m304 46 63 2m164-59 30 2m-539 71 45 1m101-50 62-1m272 54 57 1" stroke="#8e9484" stroke-width=".9" opacity=".5"/>
+  <path d="M212 701H687L711 721H187Z" fill="#716253" opacity=".17" filter="url(#shadow)"/>
+
+  <path d="M250 591H650L697 619H203Z" fill="#9d6144"/>
+  <path d="M203 619H697V642H203Z" fill="#55372a"/>
+  <path d="M222 642H678V699H222Z" fill="#824734"/>
+  <rect x="239" y="651" width="422" height="36" rx="2" stroke="#b77e4c" stroke-width="2"/>
+  <use href="#cloud" transform="translate(298 668) scale(.65)"/><use href="#cloud" transform="translate(573 668) scale(.65)"/>
+  <path d="M232 696H264V727H232ZM636 696H668V727H636Z" fill="#55372a"/>
+  <path d="M250 595H650" stroke="#cd9c69" stroke-width="3"/>
+
+  <path d="M252 596H648M211 624H689" stroke="#d1aa72" stroke-width="1.1"/>
+  <path d="M222 644H678V697H222Z" fill="url(#timberLines)"/>
+  <path d="M250 652H358V686H250ZM370 652H530V686H370ZM542 652H650V686H542Z" stroke="#b98d54" stroke-width="1.3"/>
+  <use href="#carvedScroll" transform="translate(304 669) scale(1 .9)"/><use href="#carvedScroll" transform="translate(450 669) scale(1.5 .95)"/><use href="#carvedScroll" transform="translate(596 669) scale(1 .9)"/>
+  <path d="M230 704H260M640 704H670M242 713h12m394 0h12" stroke="#a27548" stroke-width="1.3"/>
+
+</svg>
