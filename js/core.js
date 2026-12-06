@@ -1,3 +1,5 @@
+import { DEFAULT_SYSTEM_ID, availableSystem, validSourceUrl } from './systems.js?v=multi-1';
+
 export const PHASE = Object.freeze({
   CONTEMPLATE: 'contemplate', SHAKING: 'shaking',
   CONFIRM: 'confirm', THROWING: 'throwing', CONFIRMED: 'confirmed',
@@ -6,14 +8,16 @@ export const PHASE = Object.freeze({
 
 export const TIMING = Object.freeze({ shake: 3000, throw: 1600, unfold: 900 });
 
-export function createState() {
-  return { phase: PHASE.CONTEMPLATE, lotId: null, count: 0,
+export function createState(systemId = DEFAULT_SYSTEM_ID) {
+  availableSystem(systemId);
+  return { systemId, phase: PHASE.CONTEMPLATE, lotId: null, count: 0,
     result: null, faces: null, pendingLotId: null, pendingFaces: null };
 }
 
 export function beginShake(state, lotId) {
   if (![PHASE.CONTEMPLATE, PHASE.REDRAW].includes(state.phase)) return state;
-  if (!Number.isInteger(lotId) || lotId < 1 || lotId > 60) throw new RangeError('籤號超出範圍');
+  const definition = availableSystem(state.systemId);
+  if (!Number.isInteger(lotId) || !definition.lotIds.includes(lotId)) throw new RangeError('籤號超出範圍');
   return { ...state, phase: PHASE.SHAKING, lotId: null, pendingLotId: lotId,
     count: 0, result: null, faces: null };
 }
@@ -91,28 +95,39 @@ export function createTimeline(schedule = setTimeout, unschedule = clearTimeout)
 
 export function chineseNumber(value) {
   const digits = '〇一二三四五六七八九';
+  if (!Number.isInteger(value) || value < 0 || value > 999) throw new RangeError('籤號無法顯示');
   if (value < 10) return digits[value];
+  if (value >= 100) return digits[Math.floor(value / 100)] + '百' + (value % 100 ? (value % 100 < 10 ? '〇' : value % 100 < 20 ? '一' : '') + chineseNumber(value % 100) : '');
   return (value >= 20 ? digits[Math.floor(value / 10)] : '') + '十' + (value % 10 ? digits[value % 10] : '');
 }
 
-export function validateCatalog(catalog, { concise = false } = {}) {
+export function isRitualBusy(state) {
+  return [PHASE.SHAKING, PHASE.THROWING, PHASE.UNFOLDING].includes(state.phase);
+}
+
+export function needsSwitchConfirmation(state) {
+  return ![PHASE.CONTEMPLATE, PHASE.READING].includes(state.phase);
+}
+
+export function validateCatalog(catalog, { concise = false, systemId = catalog?.systemId || DEFAULT_SYSTEM_ID } = {}) {
+  const definition = availableSystem(systemId);
   const lots = catalog?.lots;
-  if (![1,2].includes(catalog?.schemaVersion) || !Array.isArray(lots) || lots.length !== 60) {
-    throw new Error('六十首籤詩尚未完整載入');
+  if (![1,2,3].includes(catalog?.schemaVersion) || !Array.isArray(lots) || lots.length !== definition.lotIds.length) {
+    throw new Error(`${definition.name}尚未完整載入`);
   }
-  const branches = ['甲子','甲寅','甲辰','甲午','甲申','甲戌','乙丑','乙卯','乙巳','乙未','乙酉','乙亥',
-    '丙子','丙寅','丙辰','丙午','丙申','丙戌','丁丑','丁卯','丁巳','丁未','丁酉','丁亥',
-    '戊子','戊寅','戊辰','戊午','戊申','戊戌','己丑','己卯','己巳','己未','己酉','己亥',
-    '庚子','庚寅','庚辰','庚午','庚申','庚戌','辛丑','辛卯','辛巳','辛未','辛酉','辛亥',
-    '壬子','壬寅','壬辰','壬午','壬申','壬戌','癸丑','癸卯','癸巳','癸未','癸酉','癸亥'];
+  if ((definition.id !== DEFAULT_SYSTEM_ID || catalog.schemaVersion === 3) && (catalog.schemaVersion !== 3 || catalog.systemId !== definition.id || catalog.editionId !== definition.editionId)) throw new Error('籤詩系統或底本版本不符');
+  if (catalog.systemId && catalog.systemId !== definition.id) throw new Error('籤詩系統不符');
   const ids = new Set();
   const scenarioIds = ['work','love','study','wealth','family','relationships'];
   const scenarioLabels = ['工作','感情','學業','求財','家庭','人際'];
   for (const lot of lots) {
-    if (!Number.isInteger(lot.id) || lot.id < 1 || lot.id > 60 || ids.has(lot.id)) throw new Error('籤號有缺漏或重複');
+    if (!Number.isInteger(lot.id) || !definition.lotIds.includes(lot.id) || ids.has(lot.id)) throw new Error('籤號有缺漏或重複');
     ids.add(lot.id);
-    if (lot.stemBranch !== branches[lot.id - 1]) throw new Error(`第 ${lot.id} 籤干支不符`);
-    if (!Array.isArray(lot.poem) || lot.poem.length !== 4 || lot.poem.some(p => !/^\p{Script=Han}{7}$/u.test(p))) {
+    if (definition.branches && lot.stemBranch !== definition.branches[lot.id - 1]) throw new Error(`第 ${lot.id} 籤干支不符`);
+    if (!definition.branches && lot.stemBranch) throw new Error('這套籤詩未設定干支欄位');
+    if (definition.id === 'guanyin-100' && (typeof lot.title !== 'string' || !lot.title.trim())) throw new Error(`第 ${lot.id} 籤籤題不完整`);
+    if (definition.id === 'guanyin-100' && (typeof lot.headline !== 'string' || !lot.headline.trim() || !Array.isArray(lot.wordNotes) || !lot.wordNotes.length || lot.wordNotes.some(item => typeof item?.term !== 'string' || !item.term.trim() || typeof item?.text !== 'string' || !item.text.trim()))) throw new Error(`第 ${lot.id} 籤摘要或字詞說明不完整`);
+    if (!Array.isArray(lot.poem) || lot.poem.length !== definition.lineCount || lot.poem.some(p => typeof p !== 'string' || !p.trim() || (definition.lineLength && !/^\p{Script=Han}{7}$/u.test(p)))) {
       throw new Error(`第 ${lot.id} 籤原文不完整`);
     }
     if (!Array.isArray(lot.translation) || lot.translation.length !== 4 || lot.translation.some(t => typeof t !== 'string' || t.trim().length < (concise ? 1 : 10))) {
@@ -121,11 +136,10 @@ export function validateCatalog(catalog, { concise = false } = {}) {
     if (!Array.isArray(lot.meaning) || lot.meaning.length < (concise ? 1 : 2) || lot.meaning.some(t => typeof t !== 'string' || t.trim().length < (concise ? 1 : 20))) {
       throw new Error(`第 ${lot.id} 籤寓意不完整`);
     }
-    if (catalog.schemaVersion === 2 && (!Array.isArray(lot.scenarios) || lot.scenarios.length !== 6 || lot.scenarios.some((item,i) => item?.id !== scenarioIds[i] || item?.label !== scenarioLabels[i] || typeof item.headline !== 'string' || !item.headline.trim() || typeof item.text !== 'string' || !item.text.trim()))) {
+    if (catalog.schemaVersion >= 2 && (!Array.isArray(lot.scenarios) || lot.scenarios.length !== 6 || lot.scenarios.some((item,i) => item?.id !== scenarioIds[i] || item?.label !== scenarioLabels[i] || typeof item.headline !== 'string' || !item.headline.trim() || typeof item.text !== 'string' || !item.text.trim()))) {
       throw new Error(`第 ${lot.id} 籤情境解讀不完整`);
     }
-    const source = new URL(lot.sourceUrl);
-    if (source.origin !== 'https://donghaimazu.com' || !source.pathname.startsWith('/post/fortune-sticks/')) throw new Error('資料來源格式不符');
+    if (!validSourceUrl(lot.sourceUrl, definition)) throw new Error('資料來源格式不符');
   }
   return [...lots].sort((a, b) => a.id - b.id);
 }

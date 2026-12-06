@@ -1,6 +1,9 @@
 import { PHASE, TIMING, createState, beginShake, finishShake, beginThrow,
   finishThrow, readLot, finishReading, randomInt, chineseNumber, validateCatalog,
-  createTimeline } from '../../js/core.js?v=full60-1';
+  createTimeline, isRitualBusy, needsSwitchConfirmation } from '../../js/core.js?v=multi-1';
+import { SYSTEM_DEFINITIONS, availableSystem } from '../../js/systems.js?v=multi-1';
+import { createCatalogSession } from '../../js/catalog-session.js?v=multi-1';
+import { loadCatalogSource } from './catalog-loader.js?v=multi-1';
 import { vesselSvg, blockSvg } from './art.js?v=full60-1';
 import { createRecordedAudio } from './audio.js?v=full60-1';
 import { createBackgroundMusic } from './music.js?v=full60-1';
@@ -15,12 +18,16 @@ try { storage = window.localStorage; } catch {}
 const audio = createRecordedAudio({ Context: window.AudioContext || window.webkitAudioContext, storage, sources:JSON.parse($('audioSources').textContent), onChange:renderSound });
 const music = createBackgroundMusic({ createMedia:() => $('backgroundMusic'), Context:window.AudioContext || window.webkitAudioContext, storage, source:JSON.parse($('musicSource').textContent).src, onChange:renderMusic });
 let state = createState();
+let definition = availableSystem(state.systemId);
 let catalog = null;
 let lots = [];
+let lotById = new Map();
 let loading = false;
+let loadingSystemId = null;
 let loadFailed = false;
-let loadGeneration = 0;
-let loader = null;
+let failedSystemId = null;
+let pendingSystemId = null;
+const catalogSession = createCatalogSession(loadCatalogSource, (data,systemId) => validateCatalog(data,{concise:systemId === 'jiazi-60',systemId}));
 
 const phaseText = {
   contemplate: { label:'六十甲子籤', title:'求一支籤', description:'請默念所求事項。', action:'搖籤', step:0 },
@@ -58,19 +65,30 @@ function cancelSequence() { timeline.cancel(); audio.stopEffects(); updateMusicD
 
 function render(focus = false) {
   const reading = [PHASE.UNFOLDING, PHASE.READING].includes(state.phase);
-  $('lotSelect').disabled = !catalog;
-  $('viewLotButton').disabled = !catalog;
+  $('lotSelect').disabled = !catalog || loading;
+  $('viewLotButton').disabled = !catalog || loading;
+  if ($('systemSelect')) { $('systemSelect').disabled = loading || isRitualBusy(state); $('systemSelect').value = definition.id; }
+  $('main').setAttribute('aria-busy',String(loading));
+  $('resetButton').disabled = loading;
+  if ($('anotherLot')) $('anotherLot').disabled = loading;
+  $('retryButton').disabled = loading;
+  if ($('retrySwitchButton')) { $('retrySwitchButton').disabled = loading || isRitualBusy(state); $('retrySwitchButton').hidden = loading; }
+  const loadingMessage = `${availableSystem(loadingSystemId || definition.id).name}載入中…`;
+  if ($('switchLoadState')) { $('switchLoadState').hidden = !catalog || (!loading && !failedSystemId); $('switchLoadState').setAttribute('role',loading ? 'status' : 'alert'); }
+  if ($('switchLoadMessage')) $('switchLoadMessage').textContent = loading ? loadingMessage : failedSystemId ? `${availableSystem(failedSystemId).name}未能載入。` : '';
   updateMusicDuck();
   $('ritualView').hidden = reading;
   $('readingView').hidden = !reading;
   $('resetButton').hidden = state.phase === PHASE.CONTEMPLATE;
   if (reading) {
-    if ($('readingView').dataset.lot !== String(state.lotId)) renderReading();
+    if ($('readingView').dataset.lot !== String(state.lotId) || $('readingView').dataset.system !== definition.id) renderReading();
     $('readingView').inert = state.phase === PHASE.UNFOLDING;
+    if (loading) $('announcement').textContent = loadingMessage;
     return;
   }
-  document.title = '有事問籤｜六十甲子籤';
+  document.title = `有事問籤｜${definition.name}`;
   const view = { ...phaseText[state.phase] };
+  if (state.phase === PHASE.CONTEMPLATE) view.label = definition.name;
   if (state.phase === PHASE.CONFIRM && state.result === 'holy') {
     view.title = '聖筊';
     view.description = `已得${state.count === 2 ? '兩' : '一'}個聖筊，請繼續擲筊。`;
@@ -84,11 +102,11 @@ function render(focus = false) {
   $('ritualTitle').innerHTML = view.title.split('\n').map(escapeHtml).join('<br>');
   $('stageDescription').textContent = view.description;
   $('primaryLabel').textContent = loading ? '籤詩載入中' : loadFailed ? '載入失敗' : view.action;
-  $('primaryButton').disabled = !catalog || [PHASE.SHAKING, PHASE.THROWING].includes(state.phase);
+  $('primaryButton').disabled = !catalog || loading || [PHASE.SHAKING, PHASE.THROWING].includes(state.phase);
   $('loadState').hidden = !loadFailed;
-  const lot = state.lotId ? lots[state.lotId - 1] : null;
+  const lot = state.lotId ? lotById.get(state.lotId) : null;
   $('lotBadge').hidden = !lot;
-  $('lotBadge').textContent = lot ? `第${chineseNumber(lot.id)}籤・${lot.stemBranch}` : '';
+  $('lotBadge').textContent = lot ? `第${chineseNumber(lot.id)}籤${lot.stemBranch ? '・'+lot.stemBranch : ''}` : '';
   const progress = [PHASE.CONFIRM, PHASE.THROWING, PHASE.CONFIRMED].includes(state.phase);
   $('confirmProgress').hidden = !progress;
   $('progressCount').textContent = `${state.count} / 3`;
@@ -101,13 +119,13 @@ function render(focus = false) {
   });
   renderScene();
   const spokenTitle = view.title.replace('\n','').replace(/[。！？]$/u,'');
-  $('announcement').textContent = `${view.label}。${spokenTitle}。${view.description}${progress ? ` 進度${state.count}／3。` : ''}`;
+  $('announcement').textContent = loading ? loadingMessage : `${view.label}。${spokenTitle}。${view.description}${progress ? ` 進度${state.count}／3。` : ''}`;
   if (focus && !$('primaryButton').disabled) focusAction();
 }
 
 function renderScene() {
   $('templeScene').dataset.stage = state.phase;
-  const canVessel = catalog && [PHASE.CONTEMPLATE, PHASE.REDRAW, PHASE.CONFIRM].includes(state.phase);
+  const canVessel = catalog && !loading && [PHASE.CONTEMPLATE, PHASE.REDRAW, PHASE.CONFIRM].includes(state.phase);
   const label = [PHASE.CONFIRM, PHASE.THROWING].includes(state.phase) ? '擲筊' : state.phase === PHASE.REDRAW ? '重新搖籤' : '搖籤';
   $('sceneAction').disabled = !canVessel;
   $('sceneAction').setAttribute('aria-label', `場景：${label}`);
@@ -130,7 +148,7 @@ function renderScene() {
 }
 
 function primaryAction() {
-  if (!catalog) return;
+  if (!catalog || loading) return;
   if (![PHASE.CONTEMPLATE, PHASE.REDRAW, PHASE.CONFIRM, PHASE.CONFIRMED].includes(state.phase)) return;
   void audio.activate();
   void music.activate();
@@ -193,83 +211,94 @@ function renderScenarios(lot) {
 }
 
 function renderReading() {
-  const lot = lots[state.lotId - 1];
+  const lot = lotById.get(state.lotId);
   const n = chineseNumber(lot.id);
-  document.title = `第${n}籤・${lot.stemBranch}｜有事問籤`;
+  const detail = lot.stemBranch || lot.title || definition.name;
+  document.title = `第${n}籤・${detail}｜有事問籤`;
   $('lotSelect').value = String(lot.id);
   $('readingView').dataset.lot = String(lot.id);
+  $('readingView').dataset.system = definition.id;
   $('readingView').innerHTML = `
-    <div class="reading-topline"><span>六十甲子籤</span><span>有事問籤</span></div>
+    <div class="reading-topline"><span>${escapeHtml(definition.name)}</span><span>有事問籤</span></div>
     <article aria-labelledby="readingTitle">
       <div class="fortune-paper">
-        <div class="paper-meta"><span class="paper-system">六十甲子籤</span><span class="paper-branch">${escapeHtml(lot.stemBranch)}</span></div>
+        <div class="paper-meta"><span class="paper-system">${escapeHtml(definition.name)}</span><span class="paper-branch">${escapeHtml(lot.stemBranch || definition.editionName)}</span></div>
         <div class="poem-header">
           <h1 class="lot-number" id="readingTitle" tabindex="-1">第${n}籤<small>原文</small></h1>
           <div class="poem-lines" aria-label="籤詩原文">${lot.poem.map((line,i)=>`<p class="poem-line">${escapeHtml(line)}${i % 2 === 0 ? '，' : '。'}</p>`).join('')}</div>
           <span class="paper-seal" aria-hidden="true">籤詩</span>
         </div>
-        <p class="poem-headline">${escapeHtml(lot.headline)}</p>
+        <p class="poem-headline">${escapeHtml(lot.title || lot.headline)}</p>
       </div>
       <div class="reading-content">
         <section aria-labelledby="translationTitle"><h2 id="translationTitle">逐句白話</h2>
           <ol class="translation-list">${lot.poem.map((line,i)=>`<li class="translation-item"><span class="line-index" aria-hidden="true">${chineseNumber(i+1)}</span><div><h3 class="original-line">${escapeHtml(line)}</h3><p class="translation-text">${escapeHtml(lot.translation[i])}</p></div></li>`).join('')}</ol>
         </section>
-        <section class="meaning-section" aria-labelledby="meaningTitle"><h2 id="meaningTitle">籤意</h2>${lot.meaning.map(t=>`<p>${escapeHtml(t)}</p>`).join('')}</section>
+        <section class="meaning-section" aria-labelledby="meaningTitle"><h2 id="meaningTitle">籤意</h2>${lot.title ? `<h3 class="meaning-headline">${escapeHtml(lot.headline)}</h3>` : ''}${lot.meaning.map(t=>`<p>${escapeHtml(t)}</p>`).join('')}</section>
         ${lot.wordNotes?.length ? `<section class="word-notes" aria-labelledby="wordsTitle"><h2 id="wordsTitle">字詞說明</h2><dl>${lot.wordNotes.map(item=>`<dt>${escapeHtml(item.term)}</dt><dd>${escapeHtml(item.text)}</dd>`).join('')}</dl></section>` : ''}
         ${renderScenarios(lot)}
-        <div class="source-note">${lot.note ? `<p>底本附註：${escapeHtml(lot.note)}</p>` : ''}<p>原文底本：<a class="source-link" href="${escapeHtml(lot.sourceUrl)}" target="_blank" rel="noopener noreferrer">東海龍門天聖宮・第${n}籤</a></p><p>白話與籤意為本站整理。原文保留底本用字。</p></div>
+        <div class="source-note">${lot.note ? `<p>底本附註：${escapeHtml(lot.note)}</p>` : ''}<p>原文底本：<a class="source-link" href="${escapeHtml(lot.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(definition.sourceLabel)}・第${n}籤</a></p><p>白話與籤意為本站整理。原文保留底本用字。</p></div>
       </div>
     </article>
     <div class="reading-end"><button class="primary-button" id="anotherLot"><span>回到求籤</span><span class="action-symbol" aria-hidden="true">籤</span></button></div>`;
   $('anotherLot').addEventListener('click', reset);
   $('announcement').textContent = state.phase === PHASE.UNFOLDING
-    ? `第${n}籤，${lot.stemBranch}。籤紙展開中。`
-    : `第${n}籤，${lot.stemBranch}。原文與解說已展開。`;
+    ? `${definition.name}，第${n}籤，${detail}。籤紙展開中。`
+    : `${definition.name}，第${n}籤，${detail}。原文與解說已展開。`;
 }
 
 function reset() {
+  if (loading) return;
   cancelSequence();
-  state = createState();
+  state = createState(definition.id);
   $('readingView').replaceChildren();
   delete $('readingView').dataset.lot;
+  delete $('readingView').dataset.system;
   $('readingView').inert = false;
   render(true);
   window.scrollTo({top:0,behavior:motion.matches ? 'instant' : 'smooth'});
 }
 
-async function loadCatalog() {
-  const generation = ++loadGeneration;
-  loader?.abort();
-  loader = new AbortController();
-  loading = true; loadFailed = false; catalog = null; lots = []; render();
+async function loadCatalog(systemId = definition.id) {
+  if (catalog && isRitualBusy(state)) return;
+  const target = availableSystem(systemId);
+  const switching = Boolean(catalog && systemId !== definition.id);
+  loading = true; loadingSystemId = systemId; loadFailed = false; failedSystemId = null; render();
   try {
-    const response = await fetch(new URL('../data/lots.json', import.meta.url), {signal:loader.signal,cache:'no-cache'});
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
-    const validated = validateCatalog(data, {concise:true});
-    if (generation !== loadGeneration) return;
-    catalog = data; lots = validated; loading = false;
-    $('lotSelect').innerHTML = lots.map(lot => `<option value="${lot.id}">第${chineseNumber(lot.id)}籤・${escapeHtml(lot.stemBranch)}｜${escapeHtml(lot.headline)}</option>`).join('');
-    render();
+    const result = await catalogSession.open(systemId);
+    if (!result) return;
+    cancelSequence();
+    definition = target; catalog = result.catalog; lots = result.lots;
+    lotById = new Map(lots.map(lot=>[lot.id,lot]));
+    state = createState(definition.id); loading = false; loadingSystemId = null;
+    $('readingView').replaceChildren();
+    delete $('readingView').dataset.lot; delete $('readingView').dataset.system;
+    $('readingView').inert = false;
+    document.documentElement.dataset.system = definition.id;
+    document.querySelector('.brand-subtitle').textContent = definition.name;
+    if ($('footerBrand')) $('footerBrand').textContent = `有事問籤｜${definition.name}`;
+    $('lotSelect').innerHTML = lots.map(lot => `<option value="${lot.id}">第${chineseNumber(lot.id)}籤${lot.stemBranch ? '・'+escapeHtml(lot.stemBranch) : ''}｜${escapeHtml(lot.title || lot.headline)}</option>`).join('');
+    render(switching);
+    if (switching) window.scrollTo({top:0,behavior:'instant'});
   } catch (error) {
-    if (generation !== loadGeneration || error.name === 'AbortError') return;
-    loading = false; loadFailed = true; render();
-    $('announcement').textContent = '籤詩未能載入，請按重新載入。';
+    loading = false; loadingSystemId = null; loadFailed = !catalog; failedSystemId = systemId; render();
+    $('announcement').textContent = `${target.name}未能載入。${catalog ? '原系統與進度已保留。' : ''}請按再試一次。`;
     console.error('籤詩資料載入失敗', error);
   }
 }
 
 function viewLot(id) {
-  if (!catalog || !lots.some(lot => lot.id === id)) return;
+  if (!catalog || loading || !lotById.has(id)) return;
   cancelSequence();
-  state = { ...createState(), phase:PHASE.READING, lotId:id, count:3 };
+  state = { ...createState(definition.id), phase:PHASE.READING, lotId:id, count:3 };
   render(); window.scrollTo({top:0,behavior:'instant'}); $('readingTitle').focus({preventScroll:true});
 }
 $('catalogForm').addEventListener('submit', event => { event.preventDefault(); viewLot(Number($('lotSelect').value)); });
 $('primaryButton').addEventListener('click', primaryAction);
 $('sceneAction').addEventListener('click', primaryAction);
 $('resetButton').addEventListener('click', reset);
-$('retryButton').addEventListener('click', loadCatalog);
+$('retryButton').addEventListener('click', () => { void loadCatalog(failedSystemId || definition.id); });
+$('retrySwitchButton')?.addEventListener('click', () => { void loadCatalog(failedSystemId || definition.id); });
 $('soundButton').addEventListener('click', () => { void audio.setEnabled(!audio.status().enabled); });
 $('musicButton').addEventListener('click', () => { void music.setEnabled(!music.status().enabled); });
 document.addEventListener('click', event => { if (!event.target.closest('#musicButton')) void music.activate(); }, {once:true});
@@ -281,6 +310,26 @@ $('aboutButton').addEventListener('click', () => $('aboutDialog').showModal());
 $('closeAbout').addEventListener('click', () => $('aboutDialog').close());
 $('aboutDialog').addEventListener('click', event => { if (event.target === $('aboutDialog')) { const r=event.target.getBoundingClientRect(); if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom) event.target.close(); } });
 document.querySelector('.brand').addEventListener('click', event => { event.preventDefault(); reset(); });
+
+function requestSystemChange(systemId) {
+  if ($('systemSelect')) $('systemSelect').value = definition.id;
+  if (loading || isRitualBusy(state) || systemId === definition.id) return;
+  let target;
+  try { target = availableSystem(systemId); } catch { return; }
+  if (needsSwitchConfirmation(state)) {
+    pendingSystemId = systemId;
+    $('switchTitle').textContent = `改用${target.name}？`;
+    $('switchDialog').showModal();
+  } else void loadCatalog(systemId);
+}
+
+if ($('systemSelect')) {
+  $('systemSelect').innerHTML = SYSTEM_DEFINITIONS.map(item=>`<option value="${item.id}" ${item.status === 'ready' ? '' : 'disabled'}>${escapeHtml(item.name)}${item.status === 'ready' ? '' : '・準備中'}</option>`).join('');
+  $('systemSelect').addEventListener('change',event=>requestSystemChange(event.target.value));
+  $('cancelSystemSwitch').addEventListener('click',()=>{ pendingSystemId = null; $('switchDialog').close(); });
+  $('confirmSystemSwitch').addEventListener('click',()=>{ const target=pendingSystemId; pendingSystemId=null; $('switchDialog').close(); if(target) void loadCatalog(target); });
+  $('switchDialog').addEventListener('cancel',()=>{ pendingSystemId=null; });
+}
 renderSound();
 renderMusic();
 loadCatalog();
