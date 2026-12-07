@@ -62,6 +62,12 @@ body::after{
 .site-footer{border-top-color:#baa27d85;color:#716047}
 .fortune-paper{background-color:#f8efd8;background-image:var(--paper-grain),linear-gradient(100deg,#fff8e880,#e9d5a61c);border-color:#ac8854;box-shadow:0 5px 17px #72502a12,inset 0 0 0 5px #f8efd8,inset 0 0 0 6px #c5a66b55}
 .about-dialog{background-color:#f7edd8;background-image:var(--paper-grain);border-color:#b29669}
+.about-dialog .dialog-heading{position:sticky;top:0;z-index:1;padding-bottom:8px;background:#f7edd8}
+.about-systems{margin:18px 0 24px}
+.about-system{padding:17px 0;border-top:1px solid #cbbb9970}
+.about-system h3{margin:0;font:19px/1.6 var(--serif);color:var(--red)}
+.about-system p{margin:8px 0 0}
+.about-system .about-source,.about-system .about-source .source-link{font-size:13px;overflow-wrap:anywhere}
 
 .scenario-section{margin-top:34px}
 .meaning-headline{margin:0 0 18px;font:21px/1.7 var(--serif);color:var(--red)}
