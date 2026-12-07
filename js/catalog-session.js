@@ -1,4 +1,4 @@
-import { availableSystem } from './systems.js?v=multi-1';
+import { availableSystem } from './systems.js?v=three-1';
 
 // 載入與驗證完成前不提交狀態；舊請求完成也不能覆蓋新選擇。
 export function createCatalogSession(load, validate) {

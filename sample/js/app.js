@@ -1,9 +1,9 @@
 import { PHASE, TIMING, createState, beginShake, finishShake, beginThrow,
   finishThrow, readLot, finishReading, randomInt, chineseNumber, validateCatalog,
-  createTimeline, isRitualBusy, needsSwitchConfirmation } from '../../js/core.js?v=multi-1';
-import { SYSTEM_DEFINITIONS, availableSystem } from '../../js/systems.js?v=multi-1';
-import { createCatalogSession } from '../../js/catalog-session.js?v=multi-1';
-import { loadCatalogSource } from './catalog-loader.js?v=multi-1';
+  createTimeline, isRitualBusy, needsSwitchConfirmation } from '../../js/core.js?v=three-1';
+import { SYSTEM_DEFINITIONS, availableSystem } from '../../js/systems.js?v=three-1';
+import { createCatalogSession } from '../../js/catalog-session.js?v=three-1';
+import { loadCatalogSource } from './catalog-loader.js?v=three-1';
 import { vesselSvg, blockSvg } from './art.js?v=full60-1';
 import { createRecordedAudio } from './audio.js?v=full60-1';
 import { createBackgroundMusic } from './music.js?v=full60-1';
@@ -11,6 +11,7 @@ import { animateShake, animateThrow, animatePaper, animateStamp } from './motion
 
 const $ = id => document.getElementById(id);
 const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lotCode = lot => lot.stemBranch || lot.stemPair || '';
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const timeline = createTimeline();
 let storage;
@@ -106,7 +107,7 @@ function render(focus = false) {
   $('loadState').hidden = !loadFailed;
   const lot = state.lotId ? lotById.get(state.lotId) : null;
   $('lotBadge').hidden = !lot;
-  $('lotBadge').textContent = lot ? `第${chineseNumber(lot.id)}籤${lot.stemBranch ? '・'+lot.stemBranch : ''}` : '';
+  $('lotBadge').textContent = lot ? `第${chineseNumber(lot.id)}籤${lotCode(lot) ? '・'+lotCode(lot) : ''}` : '';
   const progress = [PHASE.CONFIRM, PHASE.THROWING, PHASE.CONFIRMED].includes(state.phase);
   $('confirmProgress').hidden = !progress;
   $('progressCount').textContent = `${state.count} / 3`;
@@ -213,7 +214,7 @@ function renderScenarios(lot) {
 function renderReading() {
   const lot = lotById.get(state.lotId);
   const n = chineseNumber(lot.id);
-  const detail = lot.stemBranch || lot.title || definition.name;
+  const detail = lotCode(lot) || lot.title || definition.name;
   document.title = `第${n}籤・${detail}｜有事問籤`;
   $('lotSelect').value = String(lot.id);
   $('readingView').dataset.lot = String(lot.id);
@@ -222,7 +223,7 @@ function renderReading() {
     <div class="reading-topline"><span>${escapeHtml(definition.name)}</span><span>有事問籤</span></div>
     <article aria-labelledby="readingTitle">
       <div class="fortune-paper">
-        <div class="paper-meta"><span class="paper-system">${escapeHtml(definition.name)}</span><span class="paper-branch">${escapeHtml(lot.stemBranch || definition.editionName)}</span></div>
+        <div class="paper-meta"><span class="paper-system">${escapeHtml(definition.name)}</span><span class="paper-branch">${escapeHtml(lotCode(lot) || definition.editionName)}</span></div>
         <div class="poem-header">
           <h1 class="lot-number" id="readingTitle" tabindex="-1">第${n}籤<small>原文</small></h1>
           <div class="poem-lines" aria-label="籤詩原文">${lot.poem.map((line,i)=>`<p class="poem-line">${escapeHtml(line)}${i % 2 === 0 ? '，' : '。'}</p>`).join('')}</div>
@@ -277,7 +278,7 @@ async function loadCatalog(systemId = definition.id) {
     document.documentElement.dataset.system = definition.id;
     document.querySelector('.brand-subtitle').textContent = definition.name;
     if ($('footerBrand')) $('footerBrand').textContent = `有事問籤｜${definition.name}`;
-    $('lotSelect').innerHTML = lots.map(lot => `<option value="${lot.id}">第${chineseNumber(lot.id)}籤${lot.stemBranch ? '・'+escapeHtml(lot.stemBranch) : ''}｜${escapeHtml(lot.title || lot.headline)}</option>`).join('');
+    $('lotSelect').innerHTML = lots.map(lot => `<option value="${lot.id}">第${chineseNumber(lot.id)}籤${lotCode(lot) ? '・'+escapeHtml(lotCode(lot)) : ''}｜${escapeHtml(lot.title || lot.headline)}</option>`).join('');
     render(switching);
     if (switching) window.scrollTo({top:0,behavior:'instant'});
   } catch (error) {

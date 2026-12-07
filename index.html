@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#7b302b">
-  <meta name="description" content="台灣宮廟求籤體驗，收錄六十甲子籤與龍成宮版觀音百籤，提供原文、逐句白話、籤意與六種情境解讀。">
+  <meta name="description" content="台灣宮廟求籤體驗，收錄六十甲子籤、龍成宮版觀音百籤與協天廟版關帝百籤，提供原文、逐句白話、籤意與六種情境解讀。">
   <title>有事問籤｜六十甲子籤</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-  <link rel="stylesheet" href="./css/style.css?v=multi-1">
-  <link rel="stylesheet" href="./css/ritual.css?v=multi-1">
-  <link rel="stylesheet" href="./sample/css/sample.css?v=multi-1">
-  <link rel="stylesheet" href="./sample/css/temple-finish.css?v=multi-1">
-  <script type="module" src="./sample/js/app.js?v=multi-1"></script>
+  <link rel="stylesheet" href="./css/style.css?v=three-1">
+  <link rel="stylesheet" href="./css/ritual.css?v=three-1">
+  <link rel="stylesheet" href="./sample/css/sample.css?v=three-1">
+  <link rel="stylesheet" href="./sample/css/temple-finish.css?v=three-1">
+  <script type="module" src="./sample/js/app.js?v=three-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">前往求籤</a>
@@ -31,6 +31,19 @@
       <div class="ritual-copy">
         <svg class="ritual-ornament" viewBox="0 0 300 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M24 28H105m90 0h81M55 28q-12-13-22-2t-17-3q-1-9 7-6m222 11q12-13 22-2t17-3q1-9-7-6M91 28q-12-17-24-11t-8 11m150 0q12-17 24-11t8 11"/><path d="M150 9c7-8 18-1 17 7 10-1 16 12 7 17-1 10-14 14-24 6-10 8-23 4-24-6-9-5-3-18 7-17-1-8 10-15 17-7Z"/><path d="m150 15 10 11-10 11-10-11Z"/><circle cx="150" cy="26" r="3"/></g></svg>
         <svg class="guanyin-ornament" viewBox="0 0 300 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 30h96m68 0h96M150 39c-15-7-24-19-20-32 13 4 20 15 20 32Zm0 0c15-7 24-19 20-32-13 4-20 15-20 32Zm0 0c-10-13-10-25 0-36 10 11 10 23 0 36Z"/><path d="M150 40c-22 3-39-7-40-21 18-1 30 7 40 21Zm0 0c22 3 39-7 40-21-18-1-30 7-40 21Zm-24 5h48"/></g></svg>
+        <div class="guandi-ornament gdi-emblem" aria-hidden="true">
+          <span class="gdi-rule gdi-rule-left"></span>
+          <span class="gdi-rule gdi-rule-right"></span>
+          <span class="gdi-cloud gdi-cloud-left"><i></i><b></b><em></em></span>
+          <span class="gdi-cloud gdi-cloud-right"><i></i><b></b><em></em></span>
+          <span class="gdi-weapon">
+            <i class="gdi-blade"></i>
+            <i class="gdi-shaft"></i>
+            <i class="gdi-collar"></i>
+            <i class="gdi-pommel"></i>
+            <i class="gdi-cord"></i>
+          </span>
+        </div>
         <p class="eyebrow" id="phaseLabel">六十甲子籤</p>
         <h1 id="ritualTitle">求一支籤</h1>
         <p class="stage-description" id="stageDescription">請默念所求事項。</p>
@@ -79,7 +92,7 @@
     <p>這次求籤將重新開始。</p>
     <div class="dialog-actions"><button class="text-button" id="cancelSystemSwitch" type="button" autofocus>繼續求籤</button><button class="catalog-button" id="confirmSystemSwitch" type="button">切換</button></div>
   </dialog>
-  <script id="catalogSources" type="application/json">{"jiazi-60":"./sample/data/lots.json","guanyin-100":"./sample/data/guanyin-longcheng.json"}</script>
+  <script id="catalogSources" type="application/json">{"jiazi-60":"./sample/data/lots.json","guanyin-100":"./sample/data/guanyin-longcheng.json","guandi-100":"./sample/data/guandi-sttemple.json"}</script>
   <script id="audioSources" type="application/json">{"shake":"./sample/assets/shake.wav","dropA":"./sample/assets/drop-a.wav","dropB":"./sample/assets/drop-b.wav"}</script>
   <script id="musicSource" type="application/json">{"src":"./music.mp3"}</script>
   <audio id="backgroundMusic" hidden preload="metadata"></audio>

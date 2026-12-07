@@ -123,3 +123,29 @@ html[data-system=guanyin-100] .fortune-paper{background-color:#fcf5e4}
 @media(max-width:700px){.site-header{row-gap:13px}.header-actions{grid-column:2;grid-row:1}.system-picker{grid-column:1/-1;grid-row:2;width:100%;gap:12px}.system-picker select{width:100%;max-width:none;flex:1}.system-picker>span{white-space:nowrap}.guanyin-ornament{height:29px;margin-bottom:15px}.switch-load-state{margin:15px 21px 0;gap:10px;padding:8px 12px;font-size:13px}.switch-load-state p{flex:1}}
 @media(max-width:370px){.switch-load-state{margin-left:16px;margin-right:16px}}
 @media(max-width:700px){.site-header{column-gap:12px}.header-actions{column-gap:6px;row-gap:0}.header-actions .sound-button{min-width:54px;font-size:12px;gap:3px}.header-actions .sound-button svg{width:15px;height:15px}.header-actions .text-button{font-size:12px}}
+
+/* 關帝：關刀與如意雲紋，與籤卡共用中央軸線。 */
+.guandi-ornament{position:relative;width:100%;max-width:300px;height:64px;margin:0 auto 17px;color:#a48756;transform-origin:center;pointer-events:none;}
+.guandi-ornament .gdi-rule{position:absolute;height:1px;top:36px;width:calc(50% - 61px);background:currentColor;opacity:.8;}
+.guandi-ornament .gdi-rule-left{left:9px;}
+.guandi-ornament .gdi-rule-right{right:9px;}
+.guandi-ornament .gdi-cloud{position:absolute;top:23px;width:45px;height:25px;}
+.guandi-ornament .gdi-cloud-left{right:calc(50% + 21px);}
+.guandi-ornament .gdi-cloud-right{left:calc(50% + 21px);transform:scaleX(-1);}
+.guandi-ornament .gdi-cloud i{position:absolute;left:0;top:12px;width:35px;height:12px;border:1px solid currentColor;border-top-color:transparent;border-radius:0 0 20px 14px;}
+.guandi-ornament .gdi-cloud b{position:absolute;left:12px;top:1px;width:22px;height:20px;border:1px solid currentColor;border-bottom-color:transparent;border-radius:50%;}
+.guandi-ornament .gdi-cloud em{position:absolute;left:29px;top:9px;width:14px;height:13px;border:1px solid currentColor;border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:rotate(10deg);}
+.guandi-ornament .gdi-weapon{position:absolute;top:0;left:calc(50% - 17px);width:34px;height:62px;}
+.guandi-ornament .gdi-weapon i{position:absolute;display:block;}
+.guandi-ornament .gdi-blade{top:1px;left:12px;width:19px;height:27px;border:1px solid currentColor;border-radius:4% 88% 10% 70%;transform:rotate(-14deg);}
+.guandi-ornament .gdi-blade:after{content:"";position:absolute;left:-4px;top:2px;width:14px;height:21px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;border-radius:0 80% 70% 0;background:#f6ecd5;}
+.guandi-ornament .gdi-shaft{left:14px;top:20px;width:3px;height:37px;border-left:1px solid currentColor;border-right:1px solid currentColor;}
+.guandi-ornament .gdi-collar{left:11px;top:25px;width:9px;height:4px;border:1px solid currentColor;border-radius:1px;background:#f6ecd5;}
+.guandi-ornament .gdi-pommel{left:13px;top:56px;width:5px;height:4px;border:1px solid currentColor;border-radius:0 0 3px 3px;}
+.guandi-ornament .gdi-cord{left:6px;top:27px;width:7px;height:18px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;border-radius:0 0 7px 0;transform:rotate(9deg);}
+.guandi-ornament{display:none;flex:none}
+html[data-system=guandi-100] .ritual-ornament{display:none}
+html[data-system=guandi-100] .guandi-ornament{display:block}
+html[data-system=guandi-100]{--red:#803729}
+html[data-system=guandi-100] .fortune-paper{background-color:#f8edd3}
+@media(max-width:700px){.guandi-ornament{height:60px;margin-bottom:15px}}

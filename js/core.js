@@ -1,4 +1,4 @@
-import { DEFAULT_SYSTEM_ID, availableSystem, validSourceUrl } from './systems.js?v=multi-1';
+import { DEFAULT_SYSTEM_ID, availableSystem, systemDefinition, validSourceUrl } from './systems.js?v=three-1';
 
 export const PHASE = Object.freeze({
   CONTEMPLATE: 'contemplate', SHAKING: 'shaking',
@@ -110,7 +110,8 @@ export function needsSwitchConfirmation(state) {
 }
 
 export function validateCatalog(catalog, { concise = false, systemId = catalog?.systemId || DEFAULT_SYSTEM_ID } = {}) {
-  const definition = availableSystem(systemId);
+  // 資料可在製作期間先驗證；求籤與載入仍由 availableSystem 檢查開放狀態。
+  const definition = systemDefinition(systemId);
   const lots = catalog?.lots;
   if (![1,2,3].includes(catalog?.schemaVersion) || !Array.isArray(lots) || lots.length !== definition.lotIds.length) {
     throw new Error(`${definition.name}尚未完整載入`);
@@ -125,8 +126,10 @@ export function validateCatalog(catalog, { concise = false, systemId = catalog?.
     ids.add(lot.id);
     if (definition.branches && lot.stemBranch !== definition.branches[lot.id - 1]) throw new Error(`第 ${lot.id} 籤干支不符`);
     if (!definition.branches && lot.stemBranch) throw new Error('這套籤詩未設定干支欄位');
-    if (definition.id === 'guanyin-100' && (typeof lot.title !== 'string' || !lot.title.trim())) throw new Error(`第 ${lot.id} 籤籤題不完整`);
-    if (definition.id === 'guanyin-100' && (typeof lot.headline !== 'string' || !lot.headline.trim() || !Array.isArray(lot.wordNotes) || !lot.wordNotes.length || lot.wordNotes.some(item => typeof item?.term !== 'string' || !item.term.trim() || typeof item?.text !== 'string' || !item.text.trim()))) throw new Error(`第 ${lot.id} 籤摘要或字詞說明不完整`);
+    if (definition.stemPairs && lot.stemPair !== definition.stemPairs[lot.id - 1]) throw new Error(`第 ${lot.id} 籤雙天干碼不符`);
+    if (!definition.stemPairs && lot.stemPair) throw new Error('這套籤詩未設定雙天干欄位');
+    if (definition.detailedReading && (typeof lot.title !== 'string' || !lot.title.trim())) throw new Error(`第 ${lot.id} 籤籤題不完整`);
+    if (definition.detailedReading && (typeof lot.headline !== 'string' || !lot.headline.trim() || !Array.isArray(lot.wordNotes) || !lot.wordNotes.length || lot.wordNotes.some(item => typeof item?.term !== 'string' || !item.term.trim() || typeof item?.text !== 'string' || !item.text.trim()))) throw new Error(`第 ${lot.id} 籤摘要或字詞說明不完整`);
     if (!Array.isArray(lot.poem) || lot.poem.length !== definition.lineCount || lot.poem.some(p => typeof p !== 'string' || !p.trim() || (definition.lineLength && !/^\p{Script=Han}{7}$/u.test(p)))) {
       throw new Error(`第 ${lot.id} 籤原文不完整`);
     }
@@ -139,7 +142,7 @@ export function validateCatalog(catalog, { concise = false, systemId = catalog?.
     if (catalog.schemaVersion >= 2 && (!Array.isArray(lot.scenarios) || lot.scenarios.length !== 6 || lot.scenarios.some((item,i) => item?.id !== scenarioIds[i] || item?.label !== scenarioLabels[i] || typeof item.headline !== 'string' || !item.headline.trim() || typeof item.text !== 'string' || !item.text.trim()))) {
       throw new Error(`第 ${lot.id} 籤情境解讀不完整`);
     }
-    if (!validSourceUrl(lot.sourceUrl, definition)) throw new Error('資料來源格式不符');
+    if (!validSourceUrl(lot.sourceUrl, definition, lot.id)) throw new Error('資料來源格式不符');
   }
   return [...lots].sort((a, b) => a.id - b.id);
 }
